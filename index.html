@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicole Vale Gurgel — Portfólio | Desenvolvedora Full Stack & UI/UX</title>
+  <meta name="description"
+    content="Portfólio interativo de Nicole Vale Gurgel — desenvolvedora Full Stack e designer em Fortaleza, CE. React, TypeScript, Next.js, Node.js, UI/UX e design. Explore projetos, stacks e currículos." />
+  <meta name="author" content="Nicole Vale Gurgel" />
+  <meta name="theme-color" content="#2a0104" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nicole Vale Gurgel — Portfólio | Desenvolvedora Full Stack & UI/UX" />
+  <meta property="og:description"
+    content="Um portfólio-desktop interativo: projetos, stacks, currículos e contato — tudo em um só lugar." />
+  <meta property="og:image" content="./img/projetos/shot-pixelin.png" />
+  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       INTRODUÇÃO (overlay de boas-vindas)
+       ============================================================ -->
+  <div class="intro" id="intro" role="dialog" aria-label="Boas-vindas ao portfólio de Nicole Vale Gurgel">
+    <div class="intro-orbs" aria-hidden="true"></div>
+    <div class="intro-inner">
+      <span class="intro-kicker">✦ Portfólio 2026 · Fortaleza, CE</span>
+      <h1 class="intro-name">
+        <span class="intro-first">Nicole</span>
+        <span class="intro-last">Vale Gurgel</span>
+      </h1>
+      <div class="intro-roles" aria-live="polite">
+        <span id="introRole">Desenvolvedora Full Stack</span><span class="intro-caret"></span>
+      </div>
+      <p class="intro-sub">
+        Do Figma ao deploy, crio interfaces com código limpo e personalidade.
+        <br />Bem-vindo(a) ao meu desktop — clique, arraste, explore.
+      </p>
+      <button class="intro-enter" id="introEnter" onclick="enterDesktop()">
+        <span>Entrar no portfólio</span>
+        <span class="intro-enter-arrow">→</span>
+      </button>
+      <div class="intro-stats">
+        <div><strong>23+</strong><span>repositórios</span></div>
+        <div><strong>20+</strong><span>projetos &amp; estudos</span></div>
+        <div><strong>25+</strong><span>tecnologias</span></div>
+        <div><strong>2021</strong><span>criando desde</span></div>
+      </div>
+    </div>
+    <span class="intro-hint">pressione <kbd>Enter</kbd> para entrar</span>
+  </div>
+
+  <!-- ============================================================
+       EFEITOS DE FUNDO (luz, pétalas, brilho do cursor)
+       ============================================================ -->
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       MENU BAR SUPERIOR
+       ============================================================ -->
+  <header class="mac-menubar">
+    <div class="mb-left">
+      <button class="mb-btn mb-logo" onclick="toggleDropdown('ddApple', event)" aria-label="Menu principal">
+        <img width="15" height="15" src="./img/iconmacos.png" alt="" />
+      </button>
+      <button class="mb-btn mb-strong" onclick="toggleDropdown('ddFile', event)">Pastas</button>
+      <button class="mb-btn" onclick="toggleDropdown('ddView', event)">Exibir</button>
+      <button class="mb-btn" onclick="openWin('winSobre')">Sobre</button>
+      <button class="mb-btn" onclick="openWin('winProjetos')">Projetos</button>
+      <button class="mb-btn" onclick="openWin('winStacks')">Stacks</button>
+      <button class="mb-btn" onclick="openWin('winCurriculo')">Currículo</button>
+      <button class="mb-btn" onclick="openWin('winContato')">Contato</button>
+    </div>
+
+    <!-- NOTCH INTERATIVO -->
+    <button class="mac-notch" id="macNotch" onclick="this.classList.toggle('expanded')"
+      aria-label="Status: disponível para oportunidades">
+      <span class="notch-compact">
+        <span class="notch-open"><span class="notch-dot"></span>Open to work</span>
+        <span class="notch-wave" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      </span>
+      <span class="notch-status-text">
+        <strong>Disponível para oportunidades ✨</strong><br />
+        <small>Front-End · Full Stack · UI/UX &amp; Design</small>
+      </span>
+    </button>
+
+    <div class="mb-right">
+      <button class="mb-btn" id="soundBtn" onclick="toggleSound()" title="Efeitos sonoros" aria-label="Alternar sons">🔇</button>
+      <button class="mb-btn" onclick="toggleSpotlight()" title="Spotlight (Ctrl/⌘ + K)" aria-label="Buscar">⌕</button>
+      <span id="navDateClock" class="mb-clock">—</span>
+    </div>
+  </header>
+
+  <!-- DROPDOWNS DO MENU -->
+  <div class="mb-dropdown" id="ddApple">
+    <button class="dd-item" onclick="openWin('winSobre')">👩‍💻 Sobre mim</button>
+    <button class="dd-item" onclick="openWin('winProjetos')">📁 Projetos</button>
+    <button class="dd-item" onclick="openWin('winStacks')">🧰 Stacks &amp; tecnologias</button>
+    <button class="dd-item" onclick="openWin('winCurriculo')">📄 Currículos (3 PDFs)</button>
+    <button class="dd-item" onclick="openWin('winContato')">💌 Contato</button>
+    <div class="dd-sep"></div>
+    <button class="dd-item" onclick="copyEmail()">📧 Copiar e-mail</button>
+    <button class="dd-item" onclick="toggleSpotlight()">🔎 Buscar (Ctrl/⌘ + K)</button>
+    <button class="dd-item" onclick="replayIntro()">✦ Rever introdução</button>
+  </div>
+
+  <div class="mb-dropdown" id="ddFile">
+    <button class="dd-item" onclick="openWin('winSobre')">📁 SOBRE MIM</button>
+    <button class="dd-item" onclick="openWin('winProjetos')">📁 PROJETOS</button>
+    <button class="dd-item" onclick="openWin('winStacks')">📁 STACKS</button>
+    <button class="dd-item" onclick="openWin('winCurriculo')">📁 CURRÍCULO</button>
+    <button class="dd-item" onclick="openWin('winContato')">📁 CONTATO</button>
+    <div class="dd-sep"></div>
+    <button class="dd-item" onclick="openWin('winCurriculo')">⬇ Meus currículos (PDF)</button>
+  </div>
+
+  <div class="mb-dropdown" id="ddView">
+    <button class="dd-item" onclick="resetAllPositions()">↺ Resetar posição dos widgets</button>
+    <button class="dd-item" onclick="toggleClockFormat()">🕐 Alternar relógio 24h / 12h</button>
+    <button class="dd-item" onclick="togglePomodoro()">🍅 Iniciar / Pausar Pomodoro</button>
+    <button class="dd-item" onclick="toggleSound()">🔊 Ligar / desligar sons</button>
+  </div>
+
+  <!-- ============================================================
+       DESKTOP
+       ============================================================ -->
+  <main class="screen-wrapper" id="desktop">
+    <div class="left-canvas">
+
+      <!-- LINHA SUPERIOR -->
+      <div class="row-top">
+        <!-- Relógio + Pomodoro -->
+        <section class="widget clock-widget draggable" ondblclick="toggleClockFormat()"
+          title="Arraste ou dê duplo clique (12h/24h)">
+          <div class="clock-top-row">
+            <div class="clock-digits" id="bigClock">--:--</div>
+            <button class="pomo-btn" id="pomoBtn" onclick="togglePomodoro()" title="Timer Pomodoro 25 min">⏱ 25m</button>
+          </div>
+          <div class="clock-sub" id="bigDate">—</div>
+        </section>
+
+        <!-- Calendário -->
+        <section class="widget cal-widget draggable" title="Arraste ou clique em um dia para anotar">
+          <div class="cal-month" id="calMonth">—</div>
+          <div class="cal-grid" id="calGrid"></div>
+        </section>
+
+        <!-- Foto Garças -->
+        <section class="widget widget-img draggable" ondblclick="openLightbox('./img/garcas.jpeg', 'Garças · mood')"
+          title="Duplo clique para ampliar">
+          <img src="./img/garcas.jpeg" alt="Garças" onerror="this.style.display='none'" />
+        </section>
+
+        <!-- Player Spotify -->
+        <section class="vinyl-widget draggable" title="Playlist que embala o meu código">
+          <div class="vinyl-switch-bar">
+            <span class="mode-pill active">🎧 Spotify</span>
+            <button class="mode-pill" onclick="toggleSpotifyUrlBox()" title="Colar link da sua música ou playlist">🔗
+              Trocar link</button>
+          </div>
+
+          <div class="spotify-input-row" id="spotifyUrlBox">
+            <input type="text" id="spotifyUrlInput" placeholder="Cole o link da música ou playlist do Spotify..." />
+            <button class="mode-pill active" onclick="applySpotifyUrl()">OK</button>
+          </div>
+
+          <div class="spotify-embed-box open" id="spotifyModeView">
+            <iframe id="spotifyIframe" title="Playlist do Spotify"
+              src="https://open.spotify.com/embed/playlist/2cYGzgWKchJRaLLJgUPWrZ?utm_source=generator&theme=0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy">
+            </iframe>
+          </div>
+        </section>
+      </div>
+
+      <!-- LINHA INFERIOR -->
+      <div class="row-bottom">
+        <!-- Bateria / energia -->
+        <section class="widget battery-widget draggable" ondblclick="boostCaffeine()"
+          title="Duplo clique para +5% de energia">
+          <div class="battery-ring"><span>⚡</span></div>
+          <div>
+            <div class="battery-pct" id="batteryPct">65%</div>
+            <div class="battery-label">energia</div>
+          </div>
+        </section>
+
+        <!-- Clima ao vivo (Open-Meteo) -->
+        <section class="widget weather-widget draggable" ondblclick="toggleTempUnit()"
+          title="Duplo clique para alternar °C / °F">
+          <div class="weather-top">
+            <div>
+              <div class="weather-city">Caucaia, CE</div>
+              <div class="weather-temp" id="weatherTemp">29°</div>
+            </div>
+            <div class="weather-right">
+              <div id="weatherIcon">☀️</div>
+              <div id="weatherDesc">Ao vivo</div>
+              <div id="weatherHL">H:— L:—</div>
+            </div>
+          </div>
+          <div class="weather-hours" id="weatherHours">
+            <div><div>--</div><div>·</div><div>--°</div></div>
+            <div><div>--</div><div>·</div><div>--°</div></div>
+            <div><div>--</div><div>·</div><div>--°</div></div>
+            <div><div>--</div><div>·</div><div>--°</div></div>
+            <div><div>--</div><div>·</div><div>--°</div></div>
+            <div><div>--</div><div>·</div><div>--°</div></div>
+          </div>
+        </section>
+
+        <!-- Gato da Sorte -->
+        <section class="widget widget-img cat-widget draggable" ondblclick="openLightbox('./img/gatosorte.png', 'Gato da Sorte')"
+          title="Duplo clique para ampliar">
+          <img src="./img/gatosorte.png" alt="Gato da Sorte" onerror="this.style.display='none'" />
+        </section>
+
+        <!-- Mostruário automático de projetos -->
+        <section class="widget showcase-widget draggable"
+          title="Clique para abrir os projetos · arraste para mover">
+          <div class="showcase-header">
+            <div>
+              <div class="showcase-label">PROJETOS EM DESTAQUE</div>
+              <div class="showcase-title" id="showcaseTitle">Nós Dois</div>
+            </div>
+            <button class="showcase-open-btn" onclick="openWin('winProjetos')" title="Abrir todos os projetos"
+              aria-label="Abrir projetos">↗</button>
+          </div>
+
+          <div class="showcase-stage" onclick="openWin('winProjetos')">
+            <div class="showcase-browser">
+              <div class="showcase-bar" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <em id="showcaseUrl">lp.nosdois.app</em>
+              </div>
+              <img id="showcaseImg" src="./img/projetos/nosdois.png" alt="Projeto em destaque"
+                onerror="this.style.display='none'" />
+            </div>
+            <span class="showcase-tag" id="showcaseTag">Produto digital</span>
+            <button class="showcase-zoom" id="showcaseZoom" onclick="event.stopPropagation(); openShowcaseLightbox()"
+              title="Ampliar imagem" aria-label="Ampliar imagem">⤢</button>
+            <div class="showcase-caption" id="showcaseCaption">Plataforma para casais organizarem o casamento</div>
+            <div class="showcase-dots" id="showcaseDots"></div>
+            <div class="showcase-progress"><span id="showcaseBar"></span></div>
+          </div>
+        </section>
+
+        <!-- Geisha -->
+        <section class="widget widget-img lily-widget draggable"
+          ondblclick="openLightbox('./img/geisha.jpeg', 'Geisha · aesthetic')" title="Duplo clique para ampliar">
+          <img src="./img/geisha.jpeg" alt="Geisha" onerror="this.style.display='none'" />
+        </section>
+
+        <!-- Asian Floral Pattern -->
+        <section class="widget widget-img floral-widget draggable"
+          ondblclick="openLightbox('./img/Asian floral pattern.jpeg', 'Asian Floral Pattern')"
+          title="Duplo clique para ampliar">
+          <img src="./img/Asian floral pattern.jpeg" alt="Asian Floral Pattern"
+            onerror="this.style.display='none'" />
+        </section>
+      </div>
+    </div>
+
+    <!-- CARD VERTICAL KOI -->
+    <aside class="right-leopard draggable" ondblclick="openLightbox('./img/koi.png', 'Koi Fish')">
+      <img src="./img/koi.png" alt="Koi" onerror="this.style.display='none'" />
+      <div class="koi-plate">
+        <span class="koi-dot"></span>
+        <div>
+          <strong>Nicole Vale Gurgel</strong>
+          <small>Full Stack · Front-End · UI/UX</small>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ============================================================
+       DOCK (pastas + redes sociais)
+       ============================================================ -->
+  <div class="dock-wrap">
+    <nav class="dock" id="dock" aria-label="Pastas e redes sociais">
+      <button class="dock-item" data-win="winSobre" data-tip="Sobre Mim" onclick="openWin('winSobre')">
+        <img src="./img/pastamake.png" alt="Sobre Mim" />
+      </button>
+      <button class="dock-item" data-win="winProjetos" data-tip="Projetos" onclick="openWin('winProjetos')">
+        <img src="./img/pastalistrada.png" alt="Projetos" />
+      </button>
+      <button class="dock-item" data-win="winStacks" data-tip="Stacks &amp; Tecnologias" onclick="openWin('winStacks')">
+        <img src="./img/pastacopas.png" alt="Stacks" />
+      </button>
+      <button class="dock-item" data-win="winCurriculo" data-tip="Currículos (PDF)" onclick="openWin('winCurriculo')">
+        <img src="./img/pastabolinhas.png" alt="Currículos" />
+      </button>
+      <button class="dock-item" data-win="winContato" data-tip="Contato" onclick="openWin('winContato')">
+        <img src="./img/pastacoracoes.png" alt="Contato" />
+      </button>
+
+      <span class="dock-sep" aria-hidden="true"></span>
+
+      <a class="dock-item dock-brand" data-tip="LinkedIn" href="https://www.linkedin.com/in/nicole-aparecida-do-valle-gurgel/"
+        target="_blank" rel="noopener">
+        <span class="dock-icon" style="--brand:#0a66c2;--ink:#fff" data-icon="linkedin"></span>
+      </a>
+      <a class="dock-item dock-brand" data-tip="GitHub · NickValle" href="https://github.com/NickValle" target="_blank"
+        rel="noopener">
+        <span class="dock-icon" style="--brand:#24292f;--ink:#fff" data-icon="github"></span>
+      </a>
+      <a class="dock-item dock-brand" data-tip="Instagram · @nicole.valleg"
+        href="https://www.instagram.com/nicole.valleg/" target="_blank" rel="noopener">
+        <span class="dock-icon" style="--brand:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);--ink:#fff"
+          data-icon="instagram"></span>
+      </a>
+      <a class="dock-item dock-brand" data-tip="Behance · Studio nic." href="https://www.behance.net/nicole_creatio"
+        target="_blank" rel="noopener">
+        <span class="dock-icon" style="--brand:#1769ff;--ink:#fff" data-icon="behance"></span>
+      </a>
+      <a class="dock-item dock-brand" data-tip="Gmail · contato.nicolevalegurgel@gmail.com"
+        href="mailto:contato.nicolevalegurgel@gmail.com">
+        <span class="dock-icon" style="--brand:#ffffff;--ink:#ea4335" data-icon="gmail"></span>
+      </a>
+      <a class="dock-item dock-brand" data-tip="Discord · chama no direct"
+        href="https://discord.com/users/930300904584925264" target="_blank" rel="noopener">
+        <span class="dock-icon" style="--brand:#5865f2;--ink:#fff" data-icon="discord"></span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- ============================================================
+       JANELA 1: SOBRE MIM
+       ============================================================ -->
+  <div class="modal-win draggable-win" id="winSobre">
+    <header class="title-bar">
+      <div class="traffic-lights">
+        <button class="traffic-btn" style="background:#ff5f56" onclick="closeWin('winSobre')" aria-label="Fechar"></button>
+        <button class="traffic-btn" style="background:#ffbd2e" onclick="closeWin('winSobre')" aria-label="Fechar"></button>
+        <button class="traffic-btn" style="background:#27c93f" onclick="toggleMax('winSobre')" aria-label="Maximizar"></button>
+      </div>
+      <span>SOBRE MIM</span>
+      <div style="width:45px"></div>
+    </header>
+    <div class="modal-body">
+      <div class="inner-tabs">
+        <button class="tab-btn active" onclick="switchInnerTab(this, 'paneBio')">Sobre mim</button>
+        <button class="tab-btn" onclick="switchInnerTab(this, 'paneExp')">Experiência</button>
+        <button class="tab-btn" onclick="switchInnerTab(this, 'paneCert')">Certificados</button>
+      </div>
+
+      <!-- SOBRE -->
+      <div class="tab-pane active" id="paneBio">
+        <div class="about-head">
+          <img class="about-avatar" src="./img/avatar.jpg" alt="Foto de Nicole Vale Gurgel"
+            onerror="this.style.display='none'" />
+          <div>
+            <span class="status-badge">Disponível para oportunidades</span>
+            <h3>Oiii, eu sou a Nicole ✨</h3>
+            <p class="about-role">Desenvolvedora Full Stack &amp; Designer · Fortaleza, CE</p>
+          </div>
+        </div>
+
+        <p class="about-p">
+          Sou desenvolvedora <strong>Full Stack</strong> e designer, formada em <strong>Gestão da Tecnologia da
+            Informação</strong> pela Estácio. Crio aplicações web completas do protótipo no Figma ao deploy com
+          React, TypeScript, Next.js, Tailwind CSS, Node.js e bancos relacionais como PostgreSQL e Supabase.
+        </p>
+        <p class="about-p">
+          Venho do universo de projetos, arquitetura de interiores e design gráfico: no <strong>Studio nic.</strong>
+          (Behance) desenvolvo projetos de interiores, moodboards, modelagem 3D e identidade visual. Isso muda o jeito
+          como eu programo cuido da hierarquia, da usabilidade e do detalhe de cada componente, não só de fazer
+          funcionar.
+        </p>
+        <p class="about-p">
+          Gosto de produtos com personalidade e propósito: foi assim com o <strong>Pixelin</strong> (monitor de ciclo
+          menstrual em pixel art), o <strong>Bardou</strong> (IA que identifica aves do Nordeste) e o <strong>Nós
+            Dois</strong> (plataforma para casais organizarem o casamento). Sou curiosa, autodidata e adoro aprender
+          construindo.
+        </p>
+
+        <div class="about-stats">
+          <div><strong>23+</strong><span>repositórios no GitHub</span></div>
+          <div><strong>20+</strong><span>projetos &amp; estudos</span></div>
+          <div><strong>25+</strong><span>tecnologias</span></div>
+          <div><strong>2021</strong><span>criando desde</span></div>
+        </div>
+
+        <div class="seek-box">
+          <strong>🎯 O que eu busco</strong>
+          <p>Minha primeira oportunidade como desenvolvedora <strong>Front-End ou Full Stack júnior</strong> e também
+            projetos freelance onde eu possa unir código limpo, design marcante e impacto real.</p>
+        </div>
+
+        <div class="tag-row" style="margin-top:14px;">
+          <span class="tag">🎵 Música</span>
+          <span class="tag">🎨 UI &amp; Design</span>
+          <span class="tag">💻 Código</span>
+          <span class="tag">🎮 Jogos</span>
+          <span class="tag">✈️ Viagens</span>
+          <span class="tag">📚 Livros</span>
+          <span class="tag">🐦 Pássaros &amp; natureza</span>
+          <span class="tag">🧶 Artesanato</span>
+        </div>
+
+        <div class="about-actions">
+          <button class="action-btn" onclick="openWin('winProjetos')">Ver projetos ↗</button>
+          <button class="action-btn" onclick="openWin('winCurriculo')">Currículos (PDF)</button>
+          <a class="action-btn dark" href="https://github.com/NickValle" target="_blank" rel="noopener">GitHub</a>
+          <a class="action-btn dark" href="https://www.linkedin.com/in/nicole-aparecida-do-valle-gurgel/" target="_blank"
+            rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <!-- EXPERIÊNCIA -->
+      <div class="tab-pane" id="paneExp">
+        <div class="edu-card">
+          <span class="edu-ico">🎓</span>
+          <div>
+            <strong>Gestão da Tecnologia da Informação</strong>
+            <p>Estácio · formação concluída</p>
+          </div>
+        </div>
+
+        <h4 class="pane-title">Experiência &amp; trajetória</h4>
+        <div class="timeline" id="timelineWrap"></div>
+
+        <div class="pane-callout">
+          <span>Quer os detalhes completos, com datas e certificados?</span>
+          <button class="action-btn soft" onclick="openWin('winCurriculo')">Abrir currículos →</button>
+        </div>
+      </div>
+
+      <!-- CERTIFICADOS -->
+      <div class="tab-pane" id="paneCert">
+        <div class="cert-hero">
+          <span class="cert-hero-ico">📎</span>
+          <div>
+            <strong>Certificados &amp; formação complementar</strong>
+            <p>Os certificados completos de todos os cursos ficam anexados nos meus <strong>3 currículos em PDF</strong>.
+              Aqui está um resumo das trilhas e desafios que já concluí — cada um com o projeto no GitHub.</p>
+            <button class="action-btn" onclick="openWin('winCurriculo')">Ver meus currículos ↗</button>
+          </div>
+        </div>
+
+        <h4 class="pane-title">Cursos, bootcamps &amp; desafios</h4>
+        <div class="cert-list" id="certList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       JANELA 2: PROJETOS
+       ============================================================ -->
+  <div class="modal-win draggable-win" id="winProjetos">
+    <header class="title-bar">
+      <div class="traffic-lights">
+        <button class="traffic-btn" style="background:#ff5f56" onclick="closeWin('winProjetos')" aria-label="Fechar"></button>
+        <button class="traffic-btn" style="background:#ffbd2e" onclick="closeWin('winProjetos')" aria-label="Fechar"></button>
+        <button class="traffic-btn" style="background:#27c93f" onclick="toggleMax('winProjetos')" aria-label="Maximizar"></button>
+      </div>
+      <span>PROJETOS</span>
+      <div style="width:45px"></div>
+    </header>
+    <div class="modal-body">
+      <div class="win-head">
+        <h3>Coisas que eu construí 🛠️</h3>
+        <p>Uma seleção de projetos autorais, freelas e experimentos do Figma ao deploy. Filtre por categoria ou
+          explore tudo.</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-pill active" data-filter="all" onclick="filterProjects('all', this)">Todos</button>
+        <button class="filter-pill" data-filter="frontend" onclick="filterProjects('frontend', this)">Front-End</button>
+        <button class="filter-pill" data-filter="fullstack" onclick="filterProjects('fullstack', this)">Full Stack &amp; IA</button>
+        <button class="filter-pill" data-filter="produto" onclick="filterProjects('produto', this)">Produto &amp; Ferramentas</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid"></div>
+
+      <h4 class="pane-title" style="margin-top:22px;">Outros experimentos &amp; estudos</h4>
+      <p class="pane-sub">Desafios técnicos, exercícios e labs que fazem parte da minha jornada de aprendizado.</p>
+      <div class="other-grid" id="otherGrid"></div>
+
+      <div class="pane-callout">
+        <span>Quer ver o código de tudo isso?</span>
+        <a class="action-btn dark" href="https://github.com/NickValle?tab=repositories" target="_blank" rel="noopener">Ver
+          no GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       JANELA 3: STACKS
+       ============================================================ -->
+  <div class="modal-win draggable-win" id="winStacks">
+    <header class="title-bar">
+      <div class="traffic-lights">
+        <button class="traffic-btn" style="background:#ff5f56" onclick="closeWin('winStacks')" aria-label="Fechar"></button>
+        <button class="traffic-btn" style="background:#ffbd2e" onclick="closeWin('winStacks')" aria-label="Fechar"></button>
+        <button class="traffic-btn" style="background:#27c93f" onclick="toggleMax('winStacks')" aria-label="Maximizar"></button>
+      </div>
+      <span>STACKS &amp; TECNOLOGIAS</span>
+      <div style="width:45px"></div>
+    </header>
+    <div class="modal-body">
+      <div class="win-head">
+        <h3>Minha caixa de ferramentas 🧰</h3>
+        <p>As tecnologias que uso no dia a dia — do front-end ao banco de dados, do design ao deploy.</p>
+      </div>
+      <div id="stackWrap"></div>
+      <div class="pane-callout">
+        <span>Sempre aprendendo algo novo — a lista cresce junto com os projetos 🚀</span>
+        <a class="action-btn dark" href="https://github.com/NickValle" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       JANELA 4: CURRÍCULO
+       ============================================================ -->
+  <div class="modal-win draggable-win" id="winCurriculo">
+    <header class="title-bar">
+      <div class="traffic-lights">
+        <button class="traffic-btn" style="background:#ff5f56" onclick="closeWin('winCurriculo')" aria-label="Fechar"></button>
+        <button class="traffic-btn" style="background:#ffbd2e" onclick="closeWin('winCurriculo')" aria-label="Fechar"></button>
+        <button class="traffic-btn" style="background:#27c93f" onclick="toggleMax('winCurriculo')" aria-label="Maximizar"></button>
+      </div>
+      <span>CURRÍCULOS</span>
+      <div style="width:45px"></div>
+    </header>
+    <div class="modal-body">
+      <div class="win-head">
+        <span class="status-badge">3 versões disponíveis</span>
+        <h3>Currículos &amp; certificados 📄</h3>
+        <p>Escolha a versão que combina com a vaga ou o projeto. Os certificados de todos os cursos estão anexados em
+          cada PDF.</p>
+      </div>
+
+      <div class="cv-facts">
+        <div><small>Formação</small><strong>Gestão da TI · Estácio</strong></div>
+        <div><small>Localização</small><strong>Caucaia / Fortaleza, CE</strong></div>
+        <div><small>Disponibilidade</small><strong>Remoto ou presencial</strong></div>
+      </div>
+
+      <div class="cv-grid" id="cvGrid"></div>
+
+      <div class="pane-callout">
+        <span>🔖 Todos os certificados ficam anexados nos currículos em PDF.</span>
+        <button class="action-btn soft" onclick="openWin('winSobre'); switchTabByName('paneCert')">Ver resumo dos
+          certificados</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       JANELA 5: CONTATO
+       ============================================================ -->
+  <div class="modal-win draggable-win" id="winContato">
+    <header class="title-bar">
+      <div class="traffic-lights">
+        <button class="traffic-btn" style="background:#ff5f56" onclick="closeWin('winContato')" aria-label="Fechar"></button>
+        <button class="traffic-btn" style="background:#ffbd2e" onclick="closeWin('winContato')" aria-label="Fechar"></button>
+        <button class="traffic-btn" style="background:#27c93f" onclick="toggleMax('winContato')" aria-label="Maximizar"></button>
+      </div>
+      <span>CONTATO</span>
+      <div style="width:45px"></div>
+    </header>
+    <div class="modal-body">
+      <div class="win-head">
+        <span class="status-badge">Respondo rapidinho ✨</span>
+        <h3>Vamos conversar? 💌</h3>
+        <p>Estou aberta a oportunidades de front-end/full stack júnior, freelas e colaborações criativas. Me chama pelo
+          canal que preferir:</p>
+      </div>
+
+      <div class="contact-email-card">
+        <span class="ce-icon" data-icon="gmail"></span>
+        <div class="ce-info">
+          <small>E-mail · Gmail</small>
+          <strong>contato.nicolevalegurgel@gmail.com</strong>
+        </div>
+        <div class="ce-actions">
+          <a class="action-btn" href="mailto:contato.nicolevalegurgel@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio">Enviar
+            e-mail ↗</a>
+          <button class="action-btn soft" onclick="copyEmail()">📋 Copiar</button>
+        </div>
+      </div>
+
+      <div class="social-grid" id="socialGrid"></div>
+
+      <p class="contact-foot">Também estou no <a href="https://github.com/NickValle" target="_blank"
+          rel="noopener">GitHub</a> e no <a href="https://www.behance.net/nicole_creatio" target="_blank"
+          rel="noopener">Behance</a> — escolha o canal que preferir. 💌</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SPOTLIGHT SEARCH
+       ============================================================ -->
+  <div class="spotlight" id="spotlight" role="dialog" aria-label="Busca rápida">
+    <div class="spot-input-row">
+      <span class="spot-ico">⌕</span>
+      <input type="text" id="spotInput" placeholder="Buscar projetos, pastas, redes ou ações…" autocomplete="off"
+        oninput="filterSpotlight(this.value)" onkeydown="spotKeydown(event)" />
+      <kbd>esc</kbd>
+    </div>
+    <div class="spotlight-results" id="spotResults"></div>
+    <div class="spot-foot"><span>↑ ↓ navegar</span><span>↵ abrir</span><span>esc fechar</span></div>
+  </div>
+
+  <!-- LIGHTBOX DE FOTOS -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lb-close" onclick="closeLightbox(event)" aria-label="Fechar imagem">✕</button>
+    <img id="lbImg" src="" alt="" />
+    <p id="lbCaption"></p>
+  </div>
+
+  <!-- MENU DE CONTEXTO (clique direito no desktop) -->
+  <div class="context-menu" id="ctxMenu">
+    <button onclick="openWin('winProjetos')">📁 Abrir projetos</button>
+    <button onclick="openWin('winContato')">💌 Ir para contato</button>
+    <button onclick="copyEmail()">📧 Copiar e-mail</button>
+    <div class="dd-sep"></div>
+    <button onclick="resetAllPositions()">↺ Resetar posição dos widgets</button>
+    <button onclick="replayIntro()">✦ Rever introdução</button>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-box">
+      <h1>Nicole Vale Gurgel</h1>
+      <p>Desenvolvedora Full Stack &amp; Designer — este portfólio interativo precisa de JavaScript. Enquanto isso:</p>
+      <p>
+        <a href="https://github.com/NickValle">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/nicole-aparecida-do-valle-gurgel/">LinkedIn</a> ·
+        <a href="https://www.behance.net/nicole_creatio">Behance</a> ·
+        <a href="https://www.instagram.com/nicole.valleg/">Instagram</a> ·
+        <a href="mailto:contato.nicolevalegurgel@gmail.com">contato.nicolevalegurgel@gmail.com</a>
+      </p>
+    </div>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
