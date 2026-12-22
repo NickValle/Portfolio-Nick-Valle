@@ -54,3 +54,7 @@ O site está publicado em:
 - GitHub: [NickValle](https://github.com/NickValle)
 - Behance: [nicole_creatio](https://www.behance.net/nicole_creatio)
 - Instagram: [@nicole.valleg](https://www.instagram.com/nicole.valleg/)
+
+---
+
+© 2026 Nicole Vale Gurgel. Todos os direitos reservados.
