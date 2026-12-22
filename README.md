@@ -2,9 +2,7 @@
 
 Um portfólio que parece um desktop de verdade: janelas arrastáveis, Dock com pastas, widgets, Spotlight e vários detalhes escondidos. Tudo feito com HTML, CSS e JavaScript puro.
 
-[![Clique para assistir ao vídeo do portfólio](img/video-poster.jpg)](img/video-do-portfolio.mp4)
-
-🎬 **Vídeo completo (46s):** [assistir mini tour em vídeo](img/video-do-portfolio.mp4)
+https://github.com/user-attachments/assets/0caa0674-4162-4c5e-bd52-61f30d0275b7
 
 ## 🍷 A ideia
 
