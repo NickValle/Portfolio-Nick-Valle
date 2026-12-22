@@ -4,16 +4,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nicole Vale Gurgel — Portfólio | Desenvolvedora Full Stack & UI/UX</title>
+  <title>Nicole Vale Gurgel Portfólio | Desenvolvedora Full Stack & UI/UX</title>
   <meta name="description"
-    content="Portfólio interativo de Nicole Vale Gurgel — desenvolvedora Full Stack e designer em Fortaleza, CE. React, TypeScript, Next.js, Node.js, UI/UX e design. Explore projetos, stacks e currículos." />
+    content="Portfólio interativo de Nicole Vale Gurgel desenvolvedora Full Stack e designer em Fortaleza, CE. React, TypeScript, Next.js, Node.js, UI/UX e design. Explore projetos, stacks e currículos." />
   <meta name="author" content="Nicole Vale Gurgel" />
   <meta name="theme-color" content="#2a0104" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Nicole Vale Gurgel — Portfólio | Desenvolvedora Full Stack & UI/UX" />
+  <meta property="og:title" content="Nicole Vale Gurgel Portfólio | Desenvolvedora Full Stack & UI/UX" />
   <meta property="og:description"
-    content="Um portfólio-desktop interativo: projetos, stacks, currículos e contato — tudo em um só lugar." />
-  <meta property="og:image" content="./img/projetos/shot-pixelin.png" />
+    content="Um portfólio-desktop interativo: projetos, stacks, currículos e contato, tudo em um só lugar." />
+  <meta property="og:url" content="https://nickvalle.github.io/Portfolio-Nick-Valle/" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:image" content="https://nickvalle.github.io/Portfolio-Nick-Valle/img/projetos/shot-pixelin.png" />
+  <link rel="canonical" href="https://nickvalle.github.io/Portfolio-Nick-Valle/" />
   <link rel="icon" type="image/svg+xml" href="./img/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,7 +45,7 @@
       </div>
       <p class="intro-sub">
         Do Figma ao deploy, crio interfaces com código limpo e personalidade.
-        <br />Bem-vindo(a) ao meu desktop — clique, arraste, explore.
+        <br />Bem-vindo(a) ao meu desktop, clique, arraste, explore.
       </p>
       <button class="intro-enter" id="introEnter" onclick="enterDesktop()">
         <span>Entrar no portfólio</span>
@@ -97,8 +100,8 @@
 
     <div class="mb-right">
       <button class="mb-btn" id="soundBtn" onclick="toggleSound()" title="Efeitos sonoros" aria-label="Alternar sons">🔇</button>
-      <button class="mb-btn" onclick="toggleSpotlight()" title="Spotlight (Ctrl/⌘ + K)" aria-label="Buscar">⌕</button>
-      <span id="navDateClock" class="mb-clock">—</span>
+      <button class="mb-btn" onclick="toggleSpotlight()" title="Spotlight (Ctrl + K ou Cmd + K no Mac)" aria-label="Buscar">⌕</button>
+      <span id="navDateClock" class="mb-clock">--</span>
     </div>
   </header>
 
@@ -111,7 +114,7 @@
     <button class="dd-item" onclick="openWin('winContato')">💌 Contato</button>
     <div class="dd-sep"></div>
     <button class="dd-item" onclick="copyEmail()">📧 Copiar e-mail</button>
-    <button class="dd-item" onclick="toggleSpotlight()">🔎 Buscar (Ctrl/⌘ + K)</button>
+    <button class="dd-item" onclick="toggleSpotlight()">🔎 Buscar (Ctrl + K ou Cmd + K no Mac)</button>
     <button class="dd-item" onclick="replayIntro()">✦ Rever introdução</button>
   </div>
 
@@ -147,12 +150,12 @@
             <div class="clock-digits" id="bigClock">--:--</div>
             <button class="pomo-btn" id="pomoBtn" onclick="togglePomodoro()" title="Timer Pomodoro 25 min">⏱ 25m</button>
           </div>
-          <div class="clock-sub" id="bigDate">—</div>
+          <div class="clock-sub" id="bigDate">--</div>
         </section>
 
         <!-- Calendário -->
         <section class="widget cal-widget draggable" title="Arraste ou clique em um dia para anotar">
-          <div class="cal-month" id="calMonth">—</div>
+          <div class="cal-month" id="calMonth">--</div>
           <div class="cal-grid" id="calGrid"></div>
         </section>
 
@@ -207,7 +210,7 @@
             <div class="weather-right">
               <div id="weatherIcon">☀️</div>
               <div id="weatherDesc">Ao vivo</div>
-              <div id="weatherHL">H:— L:—</div>
+              <div id="weatherHL">H:-- L:--</div>
             </div>
           </div>
           <div class="weather-hours" id="weatherHours">
@@ -227,18 +230,18 @@
         </section>
 
         <!-- Mostruário automático de projetos -->
-        <section class="widget showcase-widget draggable"
+        <section class="widget showcase-widget draggable" onclick="showcaseClick(event)"
           title="Clique para abrir os projetos · arraste para mover">
           <div class="showcase-header">
             <div>
               <div class="showcase-label">PROJETOS EM DESTAQUE</div>
               <div class="showcase-title" id="showcaseTitle">Nós Dois</div>
             </div>
-            <button class="showcase-open-btn" onclick="openWin('winProjetos')" title="Abrir todos os projetos"
+            <button type="button" class="showcase-open-btn" title="Abrir todos os projetos"
               aria-label="Abrir projetos">↗</button>
           </div>
 
-          <div class="showcase-stage" onclick="openWin('winProjetos')">
+          <div class="showcase-stage">
             <div class="showcase-browser">
               <div class="showcase-bar" aria-hidden="true">
                 <span></span><span></span><span></span>
@@ -370,13 +373,13 @@
 
         <p class="about-p">
           Sou desenvolvedora <strong>Full Stack</strong> e designer, formada em <strong>Gestão da Tecnologia da
-            Informação</strong> pela Estácio. Crio aplicações web completas do protótipo no Figma ao deploy com
+            Informação</strong> pela Estácio (2024). Crio aplicações web completas do protótipo no Figma ao deploy com
           React, TypeScript, Next.js, Tailwind CSS, Node.js e bancos relacionais como PostgreSQL e Supabase.
         </p>
         <p class="about-p">
           Venho do universo de projetos, arquitetura de interiores e design gráfico: no <strong>Studio nic.</strong>
           (Behance) desenvolvo projetos de interiores, moodboards, modelagem 3D e identidade visual. Isso muda o jeito
-          como eu programo cuido da hierarquia, da usabilidade e do detalhe de cada componente, não só de fazer
+          como eu programo: cuido da hierarquia, da usabilidade e do detalhe de cada componente, não só de fazer
           funcionar.
         </p>
         <p class="about-p">
@@ -424,8 +427,8 @@
         <div class="edu-card">
           <span class="edu-ico">🎓</span>
           <div>
-            <strong>Gestão da Tecnologia da Informação</strong>
-            <p>Estácio · formação concluída</p>
+            <strong>Tecnologia em Gestão da Tecnologia da Informação</strong>
+            <p>Estácio · concluído em 2024</p>
           </div>
         </div>
 
@@ -444,13 +447,13 @@
           <span class="cert-hero-ico">📎</span>
           <div>
             <strong>Certificados &amp; formação complementar</strong>
-            <p>Os certificados completos de todos os cursos ficam anexados nos meus <strong>3 currículos em PDF</strong>.
-              Aqui está um resumo das trilhas e desafios que já concluí — cada um com o projeto no GitHub.</p>
+            <p>Estes são os certificados e cursos que concluí pela <strong>DIO</strong>. Todos também estão listados na
+              seção de cursos e certificações dos meus <strong>3 currículos em PDF</strong>.</p>
             <button class="action-btn" onclick="openWin('winCurriculo')">Ver meus currículos ↗</button>
           </div>
         </div>
 
-        <h4 class="pane-title">Cursos, bootcamps &amp; desafios</h4>
+        <h4 class="pane-title">Cursos, bootcamps &amp; certificações</h4>
         <div class="cert-list" id="certList"></div>
       </div>
     </div>
@@ -485,10 +488,6 @@
 
       <div class="projects-grid" id="projectsGrid"></div>
 
-      <h4 class="pane-title" style="margin-top:22px;">Outros experimentos &amp; estudos</h4>
-      <p class="pane-sub">Desafios técnicos, exercícios e labs que fazem parte da minha jornada de aprendizado.</p>
-      <div class="other-grid" id="otherGrid"></div>
-
       <div class="pane-callout">
         <span>Quer ver o código de tudo isso?</span>
         <a class="action-btn dark" href="https://github.com/NickValle?tab=repositories" target="_blank" rel="noopener">Ver
@@ -513,11 +512,11 @@
     <div class="modal-body">
       <div class="win-head">
         <h3>Minha caixa de ferramentas 🧰</h3>
-        <p>As tecnologias que uso no dia a dia — do front-end ao banco de dados, do design ao deploy.</p>
+        <p>As tecnologias que uso no dia a dia: do front-end ao banco de dados, do design ao deploy.</p>
       </div>
       <div id="stackWrap"></div>
       <div class="pane-callout">
-        <span>Sempre aprendendo algo novo — a lista cresce junto com os projetos 🚀</span>
+        <span>Sempre aprendendo algo novo: a lista cresce junto com os projetos 🚀</span>
         <a class="action-btn dark" href="https://github.com/NickValle" target="_blank" rel="noopener">Ver no GitHub ↗</a>
       </div>
     </div>
@@ -540,20 +539,20 @@
       <div class="win-head">
         <span class="status-badge">3 versões disponíveis</span>
         <h3>Currículos &amp; certificados 📄</h3>
-        <p>Escolha a versão que combina com a vaga ou o projeto. Os certificados de todos os cursos estão anexados em
-          cada PDF.</p>
+        <p>Escolha a versão que combina com a vaga ou o projeto. Os cursos e certificações estão listados na seção
+          correspondente de cada PDF.</p>
       </div>
 
       <div class="cv-facts">
-        <div><small>Formação</small><strong>Gestão da TI · Estácio</strong></div>
-        <div><small>Localização</small><strong>Caucaia / Fortaleza, CE</strong></div>
+        <div><small>Formação</small><strong>Tecnologia em Gestão da TI · Estácio (2024)</strong></div>
+        <div><small>Localização</small><strong>Fortaleza, CE</strong></div>
         <div><small>Disponibilidade</small><strong>Remoto ou presencial</strong></div>
       </div>
 
       <div class="cv-grid" id="cvGrid"></div>
 
       <div class="pane-callout">
-        <span>🔖 Todos os certificados ficam anexados nos currículos em PDF.</span>
+        <span>🔖 Os cursos e certificações estão listados em todos os currículos em PDF.</span>
         <button class="action-btn soft" onclick="openWin('winSobre'); switchTabByName('paneCert')">Ver resumo dos
           certificados</button>
       </div>
@@ -594,11 +593,24 @@
         </div>
       </div>
 
+      <div class="contact-phone-card">
+        <span class="ce-icon" data-icon="whatsapp" aria-hidden="true"></span>
+        <div class="ce-info">
+          <small>WhatsApp e telefone</small>
+          <strong>(85) 99830-7979</strong>
+        </div>
+        <div class="ce-actions">
+          <a class="action-btn wa" href="https://wa.me/5585998307979" target="_blank" rel="noopener">WhatsApp ↗</a>
+          <a class="action-btn soft" href="tel:+5585998307979">Ligar ↗</a>
+          <button class="action-btn soft" onclick="copyPhone()">📋 Copiar</button>
+        </div>
+      </div>
+
       <div class="social-grid" id="socialGrid"></div>
 
       <p class="contact-foot">Também estou no <a href="https://github.com/NickValle" target="_blank"
           rel="noopener">GitHub</a> e no <a href="https://www.behance.net/nicole_creatio" target="_blank"
-          rel="noopener">Behance</a> — escolha o canal que preferir. 💌</p>
+          rel="noopener">Behance</a>. Escolha o canal que preferir. 💌</p>
     </div>
   </div>
 
@@ -639,13 +651,14 @@
   <noscript>
     <div class="noscript-box">
       <h1>Nicole Vale Gurgel</h1>
-      <p>Desenvolvedora Full Stack &amp; Designer — este portfólio interativo precisa de JavaScript. Enquanto isso:</p>
+      <p>Desenvolvedora Full Stack &amp; Designer. Este portfólio interativo precisa de JavaScript. Enquanto isso:</p>
       <p>
         <a href="https://github.com/NickValle">GitHub</a> ·
         <a href="https://www.linkedin.com/in/nicole-aparecida-do-valle-gurgel/">LinkedIn</a> ·
         <a href="https://www.behance.net/nicole_creatio">Behance</a> ·
         <a href="https://www.instagram.com/nicole.valleg/">Instagram</a> ·
-        <a href="mailto:contato.nicolevalegurgel@gmail.com">contato.nicolevalegurgel@gmail.com</a>
+        <a href="mailto:contato.nicolevalegurgel@gmail.com">contato.nicolevalegurgel@gmail.com</a> ·
+        <a href="tel:+5585998307979">(85) 99830-7979</a>
       </p>
     </div>
   </noscript>

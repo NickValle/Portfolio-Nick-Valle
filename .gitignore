@@ -1,0 +1,14 @@
+# Configurações locais do editor
+.vscode/
+.idea/
+*.code-workspace
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs e arquivos temporários
+*.log
+npm-debug.log*
+tmp/

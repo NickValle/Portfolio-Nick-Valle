@@ -1,5 +1,5 @@
 /* ============================================================
-   PORTFÓLIO — NICOLE VALE GURGEL
+   PORTFÓLIO · NICOLE VALE GURGEL
    Dados do portfólio, interações do desktop e janelas.
    ============================================================ */
 
@@ -8,36 +8,36 @@
    ============================================================ */
 
 const EMAIL = "contato.nicolevalegurgel@gmail.com";
+const PHONE = "(85) 99830-7979";
+const WHATSAPP = "https://wa.me/5585998307979";
 
-/* ✏️ EDITE AQUI os seus 3 currículos.
-   Coloque os arquivos PDF dentro da pasta "curriculos/" com os nomes abaixo
-   (ou mude o campo "arquivo" para o nome do seu PDF). */
+/* ✏️ Os 3 currículos em PDF ficam na pasta "curriculos/". */
 const CURRICULOS = [
   {
     num: "01",
-    titulo: "Currículo 01 · Desenvolvimento Front-End & UI",
-    desc: "Foco em interfaces: React, TypeScript, Tailwind CSS e cuidado visual do protótipo ao deploy.",
+    titulo: "Currículo 01 · Desenvolvimento Front-End Júnior",
+    desc: "Interfaces responsivas com React, TypeScript, Tailwind CSS, HTML5 e CSS3, do protótipo no Figma ao deploy.",
     arquivo: "curriculos/curriculo-frontend.pdf",
     tone: "rose"
   },
   {
     num: "02",
-    titulo: "Currículo 02 · Desenvolvimento Full Stack",
-    desc: "Do front ao banco: Next.js, Node.js, APIs REST, Prisma, PostgreSQL e Supabase.",
+    titulo: "Currículo 02 · Desenvolvimento Full Stack Júnior",
+    desc: "Do front ao banco: React, Node.js, APIs REST, SQL, Firebase, Supabase e integração de sistemas.",
     arquivo: "curriculos/curriculo-fullstack.pdf",
     tone: "wine"
   },
   {
     num: "03",
-    titulo: "Currículo 03 · Design & Projetos",
-    desc: "Design gráfico, design de interiores, representação 3D, identidade visual e UI/UX.",
-    arquivo: "curriculos/curriculo-design.pdf",
+    titulo: "Currículo 03 · Desenvolvimento Back-End Júnior",
+    desc: "APIs REST, Node.js, autenticação, bancos de dados e integração entre serviços.",
+    arquivo: "curriculos/curriculo-backend.pdf",
     tone: "gold"
   }
 ];
 
 /* ============================================================
-   1. ÍCONES (SVG inline — sem dependências externas)
+   1. ÍCONES (SVG inline, sem dependências externas)
    ============================================================ */
 const ICONS = {
   linkedin: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>`,
@@ -45,7 +45,8 @@ const ICONS = {
   instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>`,
   behance: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><text x="12" y="16.6" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800">Bē</text></svg>`,
   discord: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.07.04c-.21.37-.45.86-.61 1.25a18.3 18.3 0 0 0-5.49 0c-.16-.4-.4-.88-.62-1.25a.08.08 0 0 0-.08-.04c-1.7.3-3.35.8-4.88 1.52a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06c0 .02.01.04.03.06a19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1 0-.12c.12-.1.25-.2.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.3a.08.08 0 0 1 0 .12c-.6.34-1.22.65-1.88.9a.08.08 0 0 0-.04.1c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .09.02 19.8 19.8 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>`,
-  gmail: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 5.46v13.9c0 .9-.73 1.64-1.64 1.64h-3.81V11.7L12 16.62 5.45 11.7v9.3H1.64C.73 21 0 20.27 0 19.36V5.46c0-2.02 2.31-3.18 3.93-1.96l1.52 1.14L12 9.55l6.55-4.91 1.52-1.14C21.69 2.28 24 3.43 24 5.46z"/></svg>`
+  gmail: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 5.46v13.9c0 .9-.73 1.64-1.64 1.64h-3.81V11.7L12 16.62 5.45 11.7v9.3H1.64C.73 21 0 20.27 0 19.36V5.46c0-2.02 2.31-3.18 3.93-1.96l1.52 1.14L12 9.55l6.55-4.91 1.52-1.14C21.69 2.28 24 3.43 24 5.46z"/></svg>`,
+  whatsapp: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`
 };
 
 /* ============================================================
@@ -72,7 +73,7 @@ const PROJECTS = [
     cats: ["destaque", "produto", "frontend"],
     badge: "★ Destaque",
     badgeHot: true,
-    desc: "Gerador de orçamentos em PDF feito para a empresa do meu pai: formulário completo (dados do orçamento, cliente, serviço, valores, acréscimo e desconto) e exportação do documento formatado com jsPDF. A ideia é expandir para outras empresas e prestadores de serviço.",
+    desc: "Gerador de orçamentos em PDF feito para a JM Cobertas, empresa do meu pai: formulário completo (dados do orçamento, cliente, serviço, valores, acréscimo e desconto) e exportação do documento formatado com jsPDF. A ideia é expandir para outras empresas e prestadores de serviço.",
     tags: ["JavaScript", "HTML5", "CSS3", "jsPDF", "Vercel"],
     img: "img/projetos/shot-gerador.png",
     cover: "R$",
@@ -86,7 +87,7 @@ const PROJECTS = [
     cats: ["destaque", "fullstack", "produto"],
     badge: "★ Destaque",
     badgeHot: true,
-    desc: "App de acompanhamento do ciclo menstrual com estética pixel art: previsões de menstruação, período fértil e ovulação, calendário interativo, registro diário de humor, fluxo e sintomas, lembretes, modo parceiro e insights — com 4 temas, modo escuro e dados salvos no aparelho.",
+    desc: "App de acompanhamento do ciclo menstrual com estética pixel art: previsões de menstruação, período fértil e ovulação, calendário interativo, registro diário de humor, fluxo e sintomas, lembretes, modo parceiro e insights, com 4 temas, modo escuro e dados salvos no aparelho.",
     tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS v4", "Supabase", "date-fns"],
     img: "img/projetos/shot-pixelin.png",
     cover: "Px",
@@ -123,19 +124,6 @@ const PROJECTS = [
   }
 ];
 
-const OTHER_PROJECTS = [
-  { name: "Automação de Tarefas", lang: "Python", desc: "Scripts para automatizar tarefas do dia a dia.", repo: "https://github.com/NickValle/AutomacaoDeTarefas" },
-  { name: "Teste Técnico Python Backend", lang: "Python", desc: "Desafio técnico de backend resolvido em Python.", repo: "https://github.com/NickValle/teste-tecnico-python-backend" },
-  { name: "React Bootcamp", lang: "React", desc: "Exercícios e projetos do bootcamp de React.", repo: "https://github.com/NickValle/React-Bootcamp" },
-  { name: "Slaca · Exercício TS", lang: "TypeScript", desc: "Exercício de front-end em TypeScript.", repo: "https://github.com/NickValle/Slaca-Exercicio-TS" },
-  { name: "100 Dias de Código", lang: "Python", desc: "Desafio diário de programação.", repo: "https://github.com/NickValle/100_dias_de_codigo" },
-  { name: "Hollow Knight · English Challenge", lang: "CSS", desc: "Brincadeira de CSS inspirada em Hollow Knight: Silksong.", repo: "https://github.com/NickValle/Hollow-Knight-Silksong--English-Challenge-Colors" },
-  { name: "Desafio Front-End 2024", lang: "JavaScript", desc: "Desafio técnico de front-end em JavaScript.", repo: "https://github.com/NickValle/desafio-NicoleValleGurgel-2024" },
-  { name: "Desafio Estágio Ribeirão", lang: "Java", desc: "Desafio técnico em Java.", repo: "https://github.com/NickValle/Desafio-EstagioRibeirao" },
-  { name: "Lab Open Source · DIO", lang: "Open Source", desc: "Contribuição no laboratório de open source da DIO.", repo: "https://github.com/NickValle/dio-lab-open-source" },
-  { name: "Rastreamento de Entregas", lang: "JavaScript", desc: "Acompanhamento de entregas em JavaScript.", repo: "https://github.com/NickValle/rastreamento-entregas" }
-];
-
 const STACKS = [
   {
     group: "Front-End", icon: "🎨",
@@ -145,6 +133,7 @@ const STACKS = [
       { n: "JavaScript", m: "JS", c: "#f7df1e", tc: "#1a1a1a", d: "ES6+ · vanilla" },
       { n: "TypeScript", m: "TS", c: "#3178c6", d: "Tipagem estática" },
       { n: "React", m: "Re", c: "#20232a", tc: "#61dafb", d: "React 19 · hooks" },
+      { n: "React Router", m: "RR", c: "#ca4245", d: "Navegação SPA" },
       { n: "Next.js", m: "N", c: "#111111", d: "App Router · SSR" },
       { n: "Vue.js", m: "Vu", c: "#42b883", d: "Componentes" },
       { n: "Tailwind CSS", m: "Tw", c: "#06b6d4", d: "v4 · utility-first" },
@@ -156,23 +145,28 @@ const STACKS = [
     group: "Back-End & Dados", icon: "🗄️",
     items: [
       { n: "Node.js", m: "No", c: "#3c873a", d: "APIs & scripts" },
-      { n: "Express", m: "Ex", c: "#444444", d: "APIs REST" },
+      { n: "Express", m: "Ex", c: "#444444", d: "APIs REST (conhecimentos)" },
       { n: "APIs REST", m: "{}", c: "#8f1d32", d: "Integração & consumo" },
+      { n: "HTTP & JSON", m: "HJ", c: "#475569", d: "Integração de dados" },
+      { n: "OAuth", m: "OA", c: "#1f2937", d: "Autenticação" },
       { n: "Prisma ORM", m: "Pr", c: "#2d3748", d: "Modelagem & queries" },
       { n: "PostgreSQL", m: "Pg", c: "#336791", d: "Banco relacional" },
       { n: "Supabase", m: "Sb", c: "#3ecf8e", tc: "#0b2a1d", d: "Auth · DB · storage" },
       { n: "Firebase", m: "Fb", c: "#ffca28", tc: "#3b2f00", d: "Realtime & auth" },
-      { n: "SQL", m: "SQ", c: "#00758f", d: "Consultas & joins" }
+      { n: "SQL", m: "SQ", c: "#00758f", d: "Consultas & joins" },
+      { n: "MongoDB", m: "Mg", c: "#47a248", d: "NoSQL (conhecimentos)" },
+      { n: "Spring Boot", m: "SB", c: "#6db33f", d: "APIs em Java (conhecimentos)" }
     ]
   },
   {
     group: "Linguagens & Automação", icon: "⚙️",
     items: [
-      { n: "Python", m: "Py", c: "#3776ab", d: "Scripts & automação" },
-      { n: "Java", m: "Ja", c: "#e76f00", d: "POO & desafios" },
+      { n: "Python", m: "Py", c: "#3776ab", d: "Scripts & automação (básico)" },
+      { n: "Java", m: "Ja", c: "#e76f00", d: "POO & desafios (básico)" },
       { n: "Lua", m: "Lu", c: "#1e3a8a", d: "Scripting" },
       { n: "C# / .NET", m: "C#", c: "#512bd4", d: "Fundamentos" },
-      { n: "Automação", m: "Au", c: "#0f766e", d: "Rotinas com Python" }
+      { n: "Automação", m: "Au", c: "#0f766e", d: "Rotinas com Python" },
+      { n: "IA generativa & LLMs", m: "IA", c: "#7c3aed", d: "Apoio ao desenvolvimento" }
     ]
   },
   {
@@ -192,6 +186,10 @@ const STACKS = [
       { n: "Git", m: "Gi", c: "#f05032", d: "Versionamento" },
       { n: "GitHub", m: "Gh", c: "#24292f", d: "Repositórios & Pages" },
       { n: "VS Code", m: "VS", c: "#007acc", d: "Editor & extensões" },
+      { n: "Docker", m: "Do", c: "#2496ed", d: "Containers (básico)" },
+      { n: "Cypress", m: "Cy", c: "#17202c", d: "Testes E2E" },
+      { n: "Trello", m: "Tr", c: "#0079bf", d: "Organização" },
+      { n: "Clean Code", m: "CC", c: "#0f766e", d: "Boas práticas" },
       { n: "Vercel", m: "▲", c: "#000000", d: "Deploy & previews" },
       { n: "Netlify", m: "Ne", c: "#00c7b7", tc: "#08312e", d: "Deploy estático" },
       { n: "Notion", m: "No", c: "#191919", d: "Organização" },
@@ -203,46 +201,67 @@ const STACKS = [
 
 const TIMELINE = [
   {
-    date: "2026 — Atual",
+    date: "2026 · Atual",
     title: "Desenvolvedora Full Stack · Projetos autorais",
-    desc: "Do produto ao deploy: Pixelin (React + Supabase), Bardou (Next.js + IA) e Nós Dois — arquitetura, banco de dados, integração com APIs e uma UI caprichada.",
+    desc: "Do produto ao deploy: Pixelin (React + Supabase), Bardou (Next.js + IA) e Nós Dois: arquitetura, banco de dados, integração com APIs e uma UI caprichada.",
     tags: ["React", "Next.js", "TypeScript", "Supabase", "Prisma", "PostgreSQL"]
   },
   {
-    date: "2024 — Atual",
+    date: "2024 · Atual",
     title: "Desenvolvedora Front-End · Freelas & projetos",
-    desc: "Sites e landing pages para marcas e negócios locais — do layout ao deploy — além de ferramentas sob medida como o Gerador de Orçamentos.",
+    desc: "Sites e landing pages para marcas e negócios locais, do layout ao deploy, além de ferramentas sob medida como o Gerador de Orçamentos.",
     tags: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS", "Vercel"]
   },
   {
-    date: "2024 — Atual",
-    title: "Estudos contínuos & desafios técnicos",
-    desc: "Bootcamps e trilhas na DIO (Azure & IA, .NET Fundamentos, Open Source), React Bootcamp, testes técnicos em Python, Java e JavaScript, e o desafio 100 Dias de Código.",
-    tags: ["Python", "Java", "C#", "Node.js", "APIs REST"]
+    date: "2024 · Atual",
+    title: "Formação complementar em desenvolvimento · DIO",
+    desc: "Bootcamp XP Inc. Full Stack Developer (127h) e formações React Developer (34h), Node.js Fundamentals (30h) e UI/UX Designer (30h), da DIO, somando front-end, back-end e design de interfaces.",
+    tags: ["React", "Node.js", "Full Stack", "UI/UX"]
   },
   {
-    date: "2021 — Atual",
+    date: "2021 · Atual",
     title: "Design gráfico, interiores & representação visual",
-    desc: "Projetos autorais no Studio nic. (Behance): design de interiores, moodboards, modelagem 3D, representação gráfica e identidade visual — a base do meu olhar para UI/UX.",
+    desc: "Projetos autorais no Studio nic. (Behance): design de interiores, moodboards, modelagem 3D, representação gráfica e identidade visual, a base do meu olhar para UI/UX.",
     tags: ["Figma", "3D", "Identidade visual", "UI/UX"]
   }
 ];
 
 const CERTIFICADOS = [
-  { t: "Bootcamp DIO — Microsoft Azure & IA", org: "DIO · 2024", d: "Labs e anotações do bootcamp de Inteligência Artificial no Azure.", repo: "https://github.com/NickValle/DIO-Microsoft-Azure-IA" },
-  { t: "Trilha .NET Fundamentos", org: "DIO · 2024", d: "Desafio de projeto da trilha de fundamentos em C#/.NET.", repo: "https://github.com/NickValle/trilha-net-fundamentos-desafio" },
-  { t: "Contribuindo em um Projeto Open Source", org: "DIO · 2024", d: "Primeiros passos em contribuição open source no GitHub.", repo: "https://github.com/NickValle/dio-lab-open-source" },
-  { t: "React Bootcamp", org: "Bootcamp · 2024", d: "Fundamentos, componentes e projetos práticos em React.", repo: "https://github.com/NickValle/React-Bootcamp" },
-  { t: "Desafio Técnico Python Backend", org: "Teste técnico · 2026", d: "Desafio de backend resolvido em Python.", repo: "https://github.com/NickValle/teste-tecnico-python-backend" },
-  { t: "Desafio Técnico Front-End", org: "Teste técnico · 2024", d: "Desafio de front-end em JavaScript.", repo: "https://github.com/NickValle/desafio-NicoleValleGurgel-2024" },
-  { t: "Desafio Estágio Ribeirão Preto", org: "Teste técnico · 2024", d: "Desafio técnico em Java.", repo: "https://github.com/NickValle/Desafio-EstagioRibeirao" },
-  { t: "100 Dias de Código", org: "Desafio pessoal · 2024", d: "Constância diária programando em Python.", repo: "https://github.com/NickValle/100_dias_de_codigo" }
+  {
+    t: "XP Inc. Full Stack Developer",
+    org: "DIO · Bootcamp",
+    horas: "127h",
+    tag: "Bootcamp",
+    d: "Bootcamp Full Stack com foco em .NET e React, em parceria com a XP Inc.",
+    img: "img/certificados/xp-fullstack.webp"
+  },
+  {
+    t: "React Developer",
+    org: "DIO · Formação online",
+    horas: "34h",
+    tag: "Front-End",
+    img: "img/certificados/react-developer.webp"
+  },
+  {
+    t: "Node.js Fundamentals",
+    org: "DIO · Formação online",
+    horas: "30h",
+    tag: "Back-End",
+    img: "img/certificados/nodejs-fundamentals.webp"
+  },
+  {
+    t: "UI/UX Designer",
+    org: "DIO · Formação online",
+    horas: "30h",
+    tag: "Design",
+    img: "img/certificados/uiux-designer.webp"
+  }
 ];
 
 const SOCIALS = [
   {
     key: "linkedin", name: "LinkedIn", handle: "/in/nicole-aparecida-do-valle-gurgel",
-    blurb: "Vamos nos conectar — rede profissional", brand: "#0a66c2",
+    blurb: "Vamos nos conectar: rede profissional", brand: "#0a66c2",
     url: "https://www.linkedin.com/in/nicole-aparecida-do-valle-gurgel/"
   },
   {
@@ -276,7 +295,7 @@ const SHOWCASE = [
   { title: "NanaMô Crochê", tag: "Front-End", caption: "Site para marca de amigurumis feitos à mão", url: "nanamocroche.vercel.app", img: "./img/projetos/shot-nanamo.png" }
 ];
 
-const ROLES = ["Desenvolvedora Full Stack", "Front-End & UI/UX", "Designer de Interfaces"];
+const ROLES = ["Desenvolvedora Full Stack", "Front-End & UI/UX", "Back-End & APIs", "Designer de Interfaces"];
 
 /* ============================================================
    3. HELPERS
@@ -385,7 +404,7 @@ function enterDesktop(instant) {
       if (pane) switchTabByName(pane);
     }, instant ? 80 : 680);
   } else if (!instant) {
-    setTimeout(() => showToast("Dica: explore as pastas no Dock, arraste os widgets ou aperte Ctrl/⌘ + K ✨", 5200), 950);
+    setTimeout(() => showToast("Dica: explore as pastas no Dock, arraste os widgets ou aperte Ctrl + K (ou Cmd + K no Mac) ✨", 5200), 950);
   }
 }
 
@@ -481,6 +500,7 @@ function initDraggableWidgets() {
     }
 
     let dragging = false, startX = 0, startY = 0, tx = 0, ty = 0;
+    let downX = 0, downY = 0, moved = false;
 
     el.addEventListener("pointerdown", (e) => {
       if (!canDrag()) return;
@@ -488,6 +508,9 @@ function initDraggableWidgets() {
       if (e.target.closest("button, input, textarea, select, a, iframe, .cal-num")) return;
 
       dragging = true;
+      moved = false;
+      downX = e.clientX;
+      downY = e.clientY;
       topZ++;
       el.style.zIndex = topZ;
 
@@ -502,6 +525,7 @@ function initDraggableWidgets() {
 
     el.addEventListener("pointermove", (e) => {
       if (!dragging) return;
+      if (!moved && (Math.abs(e.clientX - downX) > 5 || Math.abs(e.clientY - downY) > 5)) moved = true;
       tx = e.clientX - startX;
       ty = e.clientY - startY;
       el.style.transform = `translate(${tx}px, ${ty}px)`;
@@ -510,6 +534,10 @@ function initDraggableWidgets() {
     const stopDrag = (e) => {
       if (!dragging) return;
       dragging = false;
+      if (moved && el.classList.contains("showcase-widget")) {
+        showcaseJustDragged = true;
+        setTimeout(() => { showcaseJustDragged = false; }, 150);
+      }
       el.dataset.offset = JSON.stringify({ x: tx, y: ty });
       el.classList.remove("is-dragging");
       try { el.releasePointerCapture(e.pointerId); } catch (err) { }
@@ -744,7 +772,7 @@ function editCalDay(key, day) {
 }
 
 /* ============================================================
-   9. CLIMA AO VIVO (Open-Meteo — Caucaia, CE)
+   9. CLIMA AO VIVO (Open-Meteo · Caucaia, CE)
    ============================================================ */
 let currentTempC = 29, isCelsius = true;
 const WMO = {
@@ -828,6 +856,13 @@ function initBattery() {
    11. MOSTRUÁRIO DE PROJETOS (5,5s por imagem)
    ============================================================ */
 let showcaseIdx = 0, showcaseTimer = null;
+let showcaseJustDragged = false;
+
+function showcaseClick(e) {
+  if (showcaseJustDragged) { showcaseJustDragged = false; return; }
+  if (e.target.closest(".showcase-zoom, .showcase-dot")) return;
+  openWin("winProjetos");
+}
 
 function renderShowcase(i, animate = true) {
   showcaseIdx = (i + SHOWCASE.length) % SHOWCASE.length;
@@ -874,7 +909,7 @@ function restartShowcaseTimer() {
 
 function openShowcaseLightbox() {
   const item = SHOWCASE[showcaseIdx];
-  openLightbox(item.img, `${item.title} — ${item.caption}`);
+  openLightbox(item.img, `${item.title} · ${item.caption}`);
 }
 
 /* ============================================================
@@ -966,17 +1001,6 @@ function openProject(id) {
   }, 140);
 }
 
-function renderOther() {
-  const grid = $("otherGrid");
-  if (!grid) return;
-  grid.innerHTML = OTHER_PROJECTS.map((o) => `
-    <a class="other-item" href="${o.repo}" target="_blank" rel="noopener">
-      <span class="other-lang">${esc(o.lang)}</span>
-      <span class="other-info"><strong>${esc(o.name)}</strong><small>${esc(o.desc)}</small></span>
-      <span class="other-arrow">↗</span>
-    </a>`).join("");
-}
-
 function renderStacks() {
   const wrap = $("stackWrap");
   if (!wrap) return;
@@ -1008,14 +1032,14 @@ function renderTimeline() {
 function renderCerts() {
   const list = $("certList");
   if (!list) return;
-  list.innerHTML = CERTIFICADOS.map((c, i) => `
+  list.innerHTML = CERTIFICADOS.map((c) => `
     <div class="cert-item">
-      <span class="cert-num">${String(i + 1).padStart(2, "0")}</span>
+      <span class="cert-seal-wrap"><img class="cert-seal" src="${c.img}" alt="Selo do certificado ${esc(c.t)}" loading="lazy" onerror="this.parentElement.textContent='🎓'" /></span>
       <div class="cert-info">
         <strong>${esc(c.t)}</strong>
-        <small><em>${esc(c.org)}</em> · ${esc(c.d)}</small>
+        <small><em>${esc(c.org)}</em>${c.horas ? ` · ${esc(c.horas)}` : ""}${c.d ? ` · ${esc(c.d)}` : ""}</small>
       </div>
-      <a class="cert-link" href="${c.repo}" target="_blank" rel="noopener">GitHub ↗</a>
+      ${c.tag ? `<span class="cert-tag">${esc(c.tag)}</span>` : ""}
     </div>`).join("");
 }
 
@@ -1077,6 +1101,15 @@ function copyEmail() {
   }
 }
 
+function copyPhone() {
+  const done = () => showToast(`📱 Telefone copiado: ${PHONE}`, 3000);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(PHONE).then(done).catch(() => fallbackCopy(PHONE, done));
+  } else {
+    fallbackCopy(PHONE, done);
+  }
+}
+
 /* ============================================================
    15. SPOTLIGHT (busca rápida)
    ============================================================ */
@@ -1084,11 +1117,13 @@ const spotItems = [
   { label: "👩‍💻 Sobre mim", hint: "bio · experiência · certificados", action: () => openWin("winSobre") },
   { label: "📁 Projetos", hint: "todos os projetos", action: () => openWin("winProjetos") },
   { label: "🧰 Stacks & tecnologias", hint: "o que eu uso", action: () => openWin("winStacks") },
-  { label: "📄 Currículos (3 PDFs)", hint: "front-end · full stack · design", action: () => openWin("winCurriculo") },
-  { label: "💌 Contato", hint: "e-mail e redes", action: () => openWin("winContato") },
+  { label: "📄 Currículos (3 PDFs)", hint: "front-end · full stack · back-end", action: () => openWin("winCurriculo") },
+  { label: "💌 Contato", hint: "e-mail, telefone e redes", action: () => openWin("winContato") },
   ...PROJECTS.map((p) => ({ label: `🛠️ ${p.name}`, hint: p.sub, action: () => openProject(p.id) })),
   ...SOCIALS.map((s) => ({ label: `🔗 ${s.name}`, hint: s.handle, action: () => window.open(s.url, "_blank", "noopener") })),
   { label: "📧 Copiar e-mail", hint: EMAIL, action: copyEmail },
+  { label: "📱 Copiar telefone", hint: PHONE, action: copyPhone },
+  { label: "💬 WhatsApp", hint: PHONE, action: () => window.open(WHATSAPP, "_blank", "noopener") },
   { label: "🍅 Iniciar / pausar Pomodoro", hint: "foco de 25 min", action: togglePomodoro },
   { label: "↺ Resetar posição dos widgets", hint: "layout do desktop", action: resetAllPositions },
   { label: "✦ Rever introdução", hint: "tela de boas-vindas", action: replayIntro }
@@ -1298,7 +1333,6 @@ document.addEventListener("keydown", (e) => {
 function init() {
   renderIconSlots();
   renderProjects();
-  renderOther();
   renderStacks();
   renderTimeline();
   renderCerts();
